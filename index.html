@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Pavani Kodati — Java Full Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f8fa; --surface:#ffffff; --surface2:#eef2f6; --text:#0d1117; --muted:#57606a; --line:#d0d7de;
+  --accent:#0969da; --accent2:#1a7f37; --chip:#ddf4ff; --header:#0d1117; --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0d1117; --surface:#161b22; --surface2:#21262d; --text:#e6edf3; --muted:#8b949e; --line:#30363d; --accent:#58a6ff; --accent2:#3fb950; --chip:#1f3a5f; --header:#010409; }
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:var(--accent);text-decoration:none}
+.mono{font-family:"JetBrains Mono",monospace}
+.topbar{position:sticky;top:0;z-index:20;background:var(--header);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-weight:800;letter-spacing:-.02em;font-size:18px;color:#fff;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.logo span{background:#fff;color:#0d1117;padding:4px 8px;border-radius:999px;font-size:12px;font-family:"JetBrains Mono",monospace}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{color:#e6edf3;padding:10px 14px;border-radius:999px;font-weight:700;font-size:14px;min-height:40px;display:flex;align-items:center}
+nav a:hover{background:#21262d}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.hero{padding:42px 0 28px;display:grid;grid-template-columns:1.35fr .85fr;gap:24px}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+h1{font-size:clamp(36px,6vw,58px);line-height:.98;letter-spacing:-.04em;margin:10px 0 14px}
+h1 em{font-style:normal;color:var(--accent)}
+h2{font-size:32px;letter-spacing:-.03em;margin:0 0 8px;line-height:1}
+h3{margin:0 0 8px;line-height:1.25}
+.lead{font-size:18px;color:var(--muted);max-width:640px}
+.pill{display:inline-flex;padding:7px 11px;border-radius:999px;background:var(--chip);font-size:13px;font-weight:700}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{min-height:46px;padding:12px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-weight:800;cursor:pointer;display:inline-flex;align-items:center;font:inherit}
+.btn.primary{background:var(--accent2);color:#fff;border-color:transparent}
+.btn.dark{background:var(--text);color:var(--bg)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:var(--surface2);border-radius:14px;padding:16px}
+.stat b{font-size:26px;display:block;line-height:1.1}
+section{padding:34px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.sec-head p{color:var(--muted);margin:0;max-width:620px}
+.timeline{border-left:3px solid var(--line);margin-left:8px;padding-left:22px;display:grid;gap:18px}
+.job{position:relative}.job:before{content:"";position:absolute;left:-31px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--accent2);border:3px solid var(--bg)}
+.meta{font-size:13px;color:var(--muted);font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin:0 0 6px}
+.dates{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--accent);font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tag{font-size:12px;font-weight:700;padding:6px 9px;border-radius:999px;background:var(--surface2);border:1px solid var(--line)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.filter{padding:10px 14px;min-height:42px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-weight:800;cursor:pointer;font:inherit}
+.filter.active{background:var(--text);color:var(--bg)}
+.skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}@media(max-width:700px){.skills-grid{grid-template-columns:1fr}}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:800px){.contact{grid-template-columns:1fr}}
+input,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;margin:6px 0 12px}
+label{font-weight:800;font-size:14px}
+footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
+.small{font-size:14px;color:var(--muted)}
+.profile-line{font-weight:700;margin:6px 0}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">Pavani Kodati <span>Java Full Stack Developer</span></div>
+  <nav aria-label="Portfolio sections">
+    <a href="#about">1. About</a><a href="#experience">2. Experience</a><a href="#skills">3. Skills</a><a href="#education">4. Education</a><a href="#contact">5. Contact</a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <!-- 1 ABOUT -->
+  <div class="hero" id="about">
+    <div class="card">
+      <span class="pill mono">Java Full Stack Developer &bull; 7 years of experience</span>
+      <h1>Pavani Kodati engineers <em>microservices</em> at scale.</h1>
+      <p class="lead">Java Full Stack Developer with 7 years of experience. Designed and delivered enterprise platforms across banking, healthcare, and retail — React JS and Angular interfaces integrated with Java Spring Boot microservices, event-driven messaging through Kafka, RabbitMQ, and ActiveMQ, and cloud deployments across AWS, Azure, and GCP.</p>
+      <p class="small">Bachelor&rsquo;s Degree — May 2019. Delivered software through Agile delivery and TDD, with GitHub pull-request review, unit tests, structured logging, and Jenkins and GitLab CI pipelines integrated into every release.</p>
+      <div class="btns">
+        <a class="btn primary" href="#experience">View experience</a>
+        <button class="btn dark" onclick="downloadResume()">Download resume (.txt)</button>
+        <button class="btn" onclick="copyEmail(this)">Copy email</button>
+      </div>
+      <div class="tags"><span class="tag">React JS &bull; Angular</span><span class="tag">Java &bull; Spring Boot</span><span class="tag">Kafka &bull; RabbitMQ &bull; ActiveMQ</span><span class="tag">MongoDB &bull; MySQL &bull; Cassandra</span><span class="tag">AWS &bull; Azure &bull; GCP</span></div>
+    </div>
+    <div class="card">
+      <div class="stats">
+        <div class="stat"><b>7 years</b><span class="small">Software development experience</span></div>
+        <div class="stat"><b>4 clients</b><span class="small">Banking, healthcare, retail, and technology</span></div>
+        <div class="stat"><b>Agile + TDD</b><span class="small">Delivery methodology across every engagement</span></div>
+        <div class="stat"><b>July 2018</b><span class="small">First client engagement</span></div>
+      </div>
+      <h3 style="margin-top:20px">Delivery approach</h3>
+      <p class="small" style="margin:0">Delivered small, reviewable GitHub pull requests; automated CI checks on every merge; implemented unit tests alongside production code; configured structured logging for production traceability.</p>
+      <p class="profile-line" style="margin-top:14px">pavanik2416@gmail.com</p>
+      <p class="profile-line"><a href="https://www.linkedin.com/in/pavani-kodati-patel/" target="_blank" rel="noopener noreferrer">LinkedIn</a> &nbsp;&bull;&nbsp; <a href="https://github.com/pavanik2416" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+    </div>
+  </div>
+
+  <!-- 2 EXPERIENCE -->
+  <section id="experience">
+    <div class="sec-head"><div><p class="mono" style="color:var(--accent);font-weight:700">02 — EXPERIENCE</p><h2>Experience</h2></div><p>Delivered four client engagements across banking, healthcare, retail, and technology, spanning interface development, microservice engineering, and cloud deployment.</p></div>
+
+    <div class="filters" role="group" aria-label="Filter experience">
+      <button class="filter active" onclick="filterJobs('all',this)">All clients</button>
+      <button class="filter" onclick="filterJobs('react',this)">React JS</button>
+      <button class="filter" onclick="filterJobs('angular',this)">Angular</button>
+      <button class="filter" onclick="filterJobs('kafka',this)">Kafka</button>
+      <button class="filter" onclick="filterJobs('aws',this)">AWS</button>
+    </div>
+
+    <div class="timeline" id="jobs">
+      <article class="card job" data-tags="react kafka aws">
+        <p class="meta">Sr. Java Full Stack Developer</p>
+        <h3>First Citizens Bank, Los Angeles, CA</h3>
+        <p class="dates">November 2024 – Present</p>
+        <p>Developed React JS dashboards for a banking transaction, audit, and reporting platform, presenting transaction status, audit trails, and reporting exceptions for operations teams. Engineered Java Spring Boot microservices to validate and process transactions, integrated Kafka for event streaming, and implemented MongoDB persistence for audit and reporting data. Deployed services on AWS and automated delivery through Jenkins and GitLab CI pipelines, with GitHub code review, unit tests, structured logging, Agile sprints, and TDD.</p>
+        <div class="tags"><span class="tag">React JS</span><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Kafka</span><span class="tag">MongoDB</span><span class="tag">AWS</span><span class="tag">Jenkins</span><span class="tag">GitLab CI</span><span class="tag">GitHub</span></div>
+      </article>
+
+      <article class="card job" data-tags="angular">
+        <p class="meta">Java Full Stack Developer</p>
+        <h3>Legacy Health, Portland, OR</h3>
+        <p class="dates">April 2022 – October 2024</p>
+        <p>Designed and developed Angular screens for a patient and provider portal covering appointments and claims workflows, implementing validated forms and clear status views. Built Java Spring Boot microservices for scheduling and claims processing, integrated RabbitMQ messaging, and implemented MySQL persistence for portal data. Deployed the platform on Azure and automated delivery through Jenkins and GitLab CI pipelines, with GitHub code review, unit tests, structured logging, Agile delivery, and TDD.</p>
+        <div class="tags"><span class="tag">Angular</span><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">RabbitMQ</span><span class="tag">MySQL</span><span class="tag">Azure</span><span class="tag">Jenkins</span><span class="tag">GitLab CI</span><span class="tag">GitHub</span></div>
+      </article>
+
+      <article class="card job" data-tags="react">
+        <p class="meta">Full Stack Developer</p>
+        <h3>Ross Stores, Dublin, CA</h3>
+        <p class="dates">January 2020 – March 2022</p>
+        <p>Developed React JS interfaces for a retail inventory and store operations platform, presenting stock movement and store operations data for store teams. Engineered Java Spring Boot microservices for inventory event processing, integrated ActiveMQ messaging, and implemented Cassandra persistence for high-volume operational data. Deployed services on GCP and automated delivery through Jenkins and GitLab CI pipelines, with GitHub code review, unit tests, structured logging, Agile practices, and TDD.</p>
+        <div class="tags"><span class="tag">React JS</span><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">ActiveMQ</span><span class="tag">Cassandra</span><span class="tag">GCP</span><span class="tag">Jenkins</span><span class="tag">GitLab CI</span><span class="tag">GitHub</span></div>
+      </article>
+
+      <article class="card job" data-tags="angular kafka aws">
+        <p class="meta">Java Developer</p>
+        <h3>WalkingTree Technologies, Hyderabad, India</h3>
+        <p class="dates">July 2018 – December 2019</p>
+        <p>Developed Angular interfaces for client web applications as a Java Developer. Built Java Spring Boot microservices, integrated Kafka event streaming, and implemented PostgreSQL persistence for application data. Deployed applications on AWS and automated delivery through Jenkins and GitLab CI pipelines, with GitHub code review, unit tests, structured logging, Agile delivery, and TDD.</p>
+        <div class="tags"><span class="tag">Angular</span><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Kafka</span><span class="tag">PostgreSQL</span><span class="tag">AWS</span><span class="tag">Jenkins</span><span class="tag">GitLab CI</span><span class="tag">GitHub</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 3 SKILLS -->
+  <section id="skills">
+    <div class="sec-head"><div><p class="mono" style="color:var(--accent);font-weight:700">03 — SKILLS</p><h2>Skills</h2></div><p>Organized in alignment with the professional resume for rapid review of each client engagement stack.</p></div>
+    <div class="skills-grid">
+      <div class="card"><h3>Backend</h3><p class="small">Java, Spring Boot, microservices, REST APIs, Kafka, RabbitMQ, ActiveMQ, MongoDB, MySQL, Cassandra, PostgreSQL, Oracle DB</p></div>
+      <div class="card"><h3>Frontend</h3><p class="small">React JS, Angular, TypeScript, JavaScript, HTML, CSS</p></div>
+      <div class="card"><h3>Cloud</h3><p class="small">AWS, Azure, GCP</p></div>
+      <div class="card"><h3>Testing</h3><p class="small">JUnit, Mockito, unit testing, TDD, structured logging</p></div>
+      <div class="card"><h3>DevOps</h3><p class="small">Jenkins, GitLab CI, GitHub, Docker, Kubernetes</p></div>
+      <div class="card"><h3>AI/ML</h3><p class="small">Generative AI, Prompt Engineering, ChatGPT, GitHub Copilot, AI-assisted Development, Machine Learning Fundamentals, REST API Integration for AI/ML Services</p></div>
+      <div class="card"><h3>Other Tools</h3><p class="small">Agile, Scrum, Git, code review, CI/CD</p></div>
+    </div>
+  </section>
+
+  <!-- 4 EDUCATION -->
+  <section id="education">
+    <div class="sec-head"><div><p class="mono" style="color:var(--accent);font-weight:700">04 — EDUCATION</p><h2>Education</h2></div></div>
+    <div class="card">
+      <h3>Bachelor&rsquo;s Degree — May 2019</h3>
+      <p class="small" style="margin:0">Graduated May 2019.</p>
+    </div>
+  </section>
+
+  <!-- 5 CONTACT -->
+  <section id="contact">
+    <div class="sec-head"><div><p class="mono" style="color:var(--accent);font-weight:700">05 — CONTACT</p><h2>Contact</h2></div><p>For roles, vendor calls, and interview scheduling.</p></div>
+    <div class="contact">
+      <div class="card">
+        <h3>Pavani Kodati</h3>
+        <p class="small">Java Full Stack Developer with 7 years of experience. Direct enquiries by email for prompt response.</p>
+        <p class="mono" id="emailText" style="font-weight:700;font-size:17px">pavanik2416@gmail.com</p>
+        <p class="profile-line"><a href="https://www.linkedin.com/in/pavani-kodati-patel/" target="_blank" rel="noopener noreferrer">LinkedIn</a> &nbsp;&bull;&nbsp; <a href="https://github.com/pavanik2416" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+        <div class="btns"><button class="btn primary" onclick="copyEmail(this)">Copy email</button><button class="btn" onclick="downloadResume()">Download resume (.txt)</button></div>
+      </div>
+      <form class="card" onsubmit="sendMail(event)">
+        <label for="n">Your name</label><input id="n" required placeholder="Hiring manager / vendor name">
+        <label for="m">Message</label><textarea id="m" rows="4" required placeholder="Role, location, duration, interview times…"></textarea>
+        <button class="btn primary" type="submit" style="width:100%;justify-content:center">Send via email</button>
+        <p class="small" id="formNote"></p>
+      </form>
+    </div>
+  </section>
+  <footer>Pavani Kodati &bull; Java Full Stack Developer &bull; About &rarr; Experience &rarr; Skills &rarr; Education &rarr; Contact</footer>
+</div>
+<script>
+function filterJobs(tag,btn){document.querySelectorAll('.filter').forEach(function(b){b.classList.remove('active')});btn.classList.add('active');document.querySelectorAll('.job').forEach(function(p){p.style.display=(tag==='all'||p.dataset.tags.indexOf(tag)>-1)?'block':'none'});}
+function copyEmail(btn){var t=document.getElementById('emailText').textContent.trim(); if(navigator.clipboard){navigator.clipboard.writeText(t);} var old=btn.textContent; btn.textContent='Copied'; setTimeout(function(){btn.textContent=old},1800);}
+function sendMail(e){e.preventDefault();var n=document.getElementById('n').value,m=document.getElementById('m').value;var a=document.createElement('a');a.href='mailto:pavanik2416@gmail.com?subject='+encodeURIComponent('Portfolio enquiry from '+n)+'&body='+encodeURIComponent(m);document.body.appendChild(a);a.click();a.remove();document.getElementById('formNote').textContent='Opening your email app…';}
+function downloadResume(){var txt=[
+'PAVANI KODATI',
+'Java Full Stack Developer | 7 years of experience',
+'pavanik2416@gmail.com | LinkedIn: https://www.linkedin.com/in/pavani-kodati-patel/ | GitHub: https://github.com/pavanik2416 | Portfolio: https://pavanik2416.github.io/',
+'',
+'EXPERIENCE',
+'',
+'First Citizens Bank, Los Angeles, CA — Sr. Java Full Stack Developer',
+'November 2024 - Present',
+'Developed React JS dashboards for a banking transaction, audit, and reporting platform. Engineered Java Spring Boot microservices, integrated Kafka event streaming, and implemented MongoDB persistence. Deployed on AWS; automated delivery through Jenkins and GitLab CI; delivered through GitHub code review, unit tests, structured logging, Agile, and TDD.',
+'',
+'Legacy Health, Portland, OR — Java Full Stack Developer',
+'April 2022 - October 2024',
+'Designed and developed Angular screens for a patient and provider portal covering appointments and claims workflows. Built Java Spring Boot microservices, integrated RabbitMQ messaging, and implemented MySQL persistence. Deployed on Azure; automated delivery through Jenkins and GitLab CI; delivered through GitHub code review, unit tests, structured logging, Agile, and TDD.',
+'',
+'Ross Stores, Dublin, CA — Full Stack Developer',
+'January 2020 - March 2022',
+'Developed React JS interfaces for a retail inventory and store operations platform. Engineered Java Spring Boot microservices, integrated ActiveMQ messaging, and implemented Cassandra persistence. Deployed on GCP; automated delivery through Jenkins and GitLab CI; delivered through GitHub code review, unit tests, structured logging, Agile, and TDD.',
+'',
+'WalkingTree Technologies, Hyderabad, India — Java Developer',
+'July 2018 - December 2019',
+'Developed Angular interfaces for client web applications. Built Java Spring Boot microservices, integrated Kafka event streaming, and implemented PostgreSQL persistence. Deployed on AWS; automated delivery through Jenkins and GitLab CI; delivered through GitHub code review, unit tests, structured logging, Agile, and TDD.',
+'',
+'SKILLS',
+'Java, Spring Boot, microservices, Kafka, RabbitMQ, ActiveMQ, MongoDB, MySQL, Cassandra, PostgreSQL, Oracle DB, React JS, Angular, TypeScript, AWS, Azure, GCP, Jenkins, GitLab CI, GitHub, Docker, Kubernetes, JUnit, Mockito, TDD, Agile, Generative AI, Prompt Engineering, ChatGPT, GitHub Copilot, AI-assisted Development, Machine Learning Fundamentals, REST API Integration for AI/ML Services',
+'',
+'EDUCATION',
+"Bachelor's Degree — May 2019"
+].join('\n');var a=document.createElement('a');a.href='data:text/plain;charset=utf-8,'+encodeURIComponent(txt);a.download='Pavani-Kodati-Resume.txt';a.click();}
+</script>
+</body>
+</html>
